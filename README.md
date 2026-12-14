@@ -40,10 +40,10 @@
 
 ### 🌦️ Météo
 - **Météo planifiée par saison** : Temps décide lui-même du beau temps, de la pluie et des orages (plus d'orages l'été, longues pluies l'automne et l'hiver), et connaît la météo **environ 5 jours à l'avance**.
-- **Prévisions** : début et fin de chaque pluie, orage ou éclaircie, en heure et en jour du calendrier (`/meteo`, et dans l'API pour MinePhone).
+- **Prévisions** : début et fin de chaque pluie, orage ou éclaircie, en heure et en jour du calendrier (`/meteo`, et dans l'API pour Multimédia and More).
 - Un `/weather` reste possible : il devient la météo en cours et les prévisions sont recalculées à partir de sa fin.
 - **Neige d'hiver** : en hiver, la pluie tombe en neige même dans les biomes tempérés (plaine, forêt…), mais **rien ne reste au sol** : ni couche de neige, ni glace. Les biomes chauds (jungle, savane) gardent la pluie. Désactivable (`winterSnow`).
-- Température qui suit l'heure **et la saison** (plus chaud l'été, plus froid l'hiver), état du ciel (ensoleillé, pluie, neige, orage, nuit claire), pour MinePhone et les autres mods.
+- Température qui suit l'heure **et la saison** (plus chaud l'été, plus froid l'hiver), état du ciel (ensoleillé, pluie, neige, orage, nuit claire), pour Multimédia and More et les autres mods.
 
 ### 📅 Calendrier du monde
 - Un seul calendrier pour tout le serveur : un jour du jeu = un jour du calendrier, le jour change à **minuit**.
@@ -109,7 +109,7 @@ Dans les deux cas, ne pas installer d'autre mod qui change la durée des journé
 
 - Le mod coupe `doDaylightCycle` et fait avancer lui-même le temps du monde.
 - Il tient une **horloge** (1000 ticks = 1 h, 0 = 6h) : le lever du soleil est placé à l'instant Minecraft 0 et le coucher à 12000, donc le soleil avance plus lentement le jour en été et plus vite en hiver.
-- Pour les autres mods, l'heure se lit avec `fr.lapapeterie.temps.Horloge` (`text(level)`, `hour(dayTime)`, `minuteOfDay(dayTime)`) et la date avec `fr.lapapeterie.temps.WorldCalendar` (même API que l'ancien calendrier de MinePhone). Ne pas calculer l'heure directement depuis `getDayTime()`.
+- Pour les autres mods, l'heure se lit avec `fr.lapapeterie.temps.Horloge` (`text(level)`, `hour(dayTime)`, `minuteOfDay(dayTime)`) et la date avec `fr.lapapeterie.temps.WorldCalendar` (même API que l'ancien calendrier de Multimédia and More). Ne pas calculer l'heure directement depuis `getDayTime()`.
 - Saison : `fr.lapapeterie.temps.Saison.of(dayTime)` (`PRINTEMPS`, `ETE`, `AUTOMNE`, `HIVER`, champ `nom`). Météo : `fr.lapapeterie.temps.Meteo` (`temperature(level, pos)`, `temperature(base, dayTime, pluie)`, `ciel(level, pos)`, `snow`, `isDay`).
 - Lever et coucher du soleil du jour : `Horloge.sunriseMinute(dayTime)` / `sunsetMinute(dayTime)` (minute de la journée), `sunriseText` / `sunsetText` (« 06:00 »).
 - Prévisions : `Meteo.previsions()` (liste de `Prevision` : `type()` CLAIR/PLUIE/ORAGE, `debut()` / `fin()` en dayTime, `jourDebut()` / `jourFin()`, `texte()`), `Meteo.actuelle(dayTime)`, `Meteo.prochainePluie(dayTime)`, `Meteo.prochaine(dayTime, type)`, `Meteo.typeA(dayTime)`. Synchronisées aux clients.
@@ -137,22 +137,21 @@ La Papeterie est une suite de mods développée par **Bready**, en collaboration
 |---|---|---|
 | [La Papeterie - ArchitectureCraft](https://github.com/Bready214/LaPapeterie-ArchitectureCraft) | Bready | Portage 1.20.1 d'ArchitectureCraft : toits, colonnes, arches, fenêtres, escaliers… |
 | [La Papeterie - Casino](https://github.com/Bready214/LaPapeterie-Casino) | Bready | Jetons de casino et caisse de change pour MineVegas Casino. |
-| [La Papeterie - CinemaTV](https://github.com/Bready214/LaPapeterie-CinemaTV) | Bready | Écrans de cinéma et télévisions avec un OS intégré et un navigateur web. |
+| [La Papeterie - Multimédia and More](https://github.com/La-Papeterie/LaPapeterie-MultimediaAndMore) | Bready | Téléphones, ordinateurs, télévisions et écrans de cinéma avec un vrai navigateur (ex-Multimédia and More et Multimédia and More). |
 | [La Papeterie - ColonyLife](https://github.com/Bready214/LaPapeterie-ColonyLife) | Bready | Citoyens MineColonies vivants : discussions par IA, mémoire, affinité. |
 | [La Papeterie - EarthHudFix](https://github.com/Bready214/LaPapeterie-EarthHudFix) | Bready | Masque les lignes de debug d'Earth Platform quand l'écran F3 est fermé. |
-| [La Papeterie - Économie](https://github.com/Yahiito/LaPapeterie-Economie) | Yahiito | Euros, comptes bancaires, cartes bancaires avec code, distributeurs. |
+| [La Papeterie - Économie](https://github.com/La-Papeterie/LaPapeterie-Economie) | Yahiito | Euros, comptes bancaires, cartes bancaires avec code, distributeurs. |
 | [La Papeterie - Electricity](https://github.com/Bready214/LaPapeterie-Electricity) | Bready | Électricité réaliste : volts, ampères, câbles, générateurs, batteries et machines. |
-| [La Papeterie - EssentialsX](https://github.com/Yahiito/LaPapeterie-EssentialsX) | Yahiito | Commandes essentielles (téléportation, admin, chat, modération) avec rôles et permissions. |
+| [La Papeterie - EssentialsX](https://github.com/La-Papeterie/LaPapeterie-EssentialsX) | Yahiito | Commandes essentielles (téléportation, admin, chat, modération) avec rôles et permissions. |
 | [La Papeterie - FlenixRoads](https://github.com/Bready214/LaPapeterie-FlenixRoads) | Bready | Portage 1.20.1 de FlenixRoads : routes à hauteur variable, peintures au sol, trottoirs. |
 | [La Papeterie - MalisisDoors](https://github.com/Bready214/LaPapeterie-MalisisDoors) | Bready | Portage 1.20.1 de MalisisDoors : portes animées et coulissantes, rideaux, digicode… |
-| [La Papeterie - MinePhone](https://github.com/Bready214/LaPapeterie-MinePhone) | Bready | Téléphones fonctionnels : carte SIM, appels, messages, photos, store d'applications, MineChats. |
-| [La Papeterie - MTR](https://github.com/Yahiito/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : rails tout droit et rapides, styles de voie, rames, écrans et annonces de gare. |
-| [La Papeterie - NoCraft](https://github.com/Yahiito/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
+| [La Papeterie - MTR](https://github.com/La-Papeterie/LaPapeterie-MTR) | Yahiito | Addon Minecraft Transit Railway : rails tout droit et rapides, styles de voie, rames, écrans et annonces de gare. |
+| [La Papeterie - NoCraft](https://github.com/La-Papeterie/LaPapeterie-NoCraft) | Yahiito | Désactivation des recettes de craft en jeu, par recette ou par mod. |
 | [La Papeterie - PersoManager](https://github.com/Bready214/LaPapeterie-PersoManager) | Bready | Création et personnalisation du personnage (taille, carrure, tête, couleur, nom RP). |
-| [La Papeterie - Qualité](https://github.com/Yahiito/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
-| [La Papeterie - Temps](https://github.com/Yahiito/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
-| [La Papeterie - Véhicules](https://github.com/Yahiito/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
-| [La Papeterie - WorldGuard](https://github.com/Yahiito/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
+| [La Papeterie - Qualité](https://github.com/La-Papeterie/LaPapeterie-Qualite) | Yahiito | Un seul écran pour choisir la qualité des textures de chaque mod, de 16x16 à 512x512. |
+| [La Papeterie - Temps](https://github.com/La-Papeterie/LaPapeterie-Temps) | Yahiito | Durée des journées réglable, soleil qui se couche plus tard l'été, calendrier du monde commun aux mods. |
+| [La Papeterie - Véhicules](https://github.com/La-Papeterie/LaPapeterie-Vehicules) | Yahiito | Addon Immersive Vehicles : stations-service, radars, avis de contravention, cartes grises. |
+| [La Papeterie - WorldGuard](https://github.com/La-Papeterie/LaPapeterie-WorldGuard) | Yahiito | Régions protégées avec flags, membres et règles pour chaque mod installé. |
 
 ## 📄 Crédits et licence
 
