@@ -107,6 +107,7 @@ Dans les deux cas, ne pas installer d'autre mod qui change la durée des journé
 
 ## 🔧 Fonctionnement technique
 
+- **Soleil fluide** : le serveur envoie l'heure aux joueurs à chaque changement (tick par tick) au lieu d'une fois par seconde, le soleil et la lune avancent sans à-coups, même avec les shaders.
 - Le mod coupe `doDaylightCycle` et fait avancer lui-même le temps du monde.
 - Il tient une **horloge** (1000 ticks = 1 h, 0 = 6h) : le lever du soleil est placé à l'instant Minecraft 0 et le coucher à 12000, donc le soleil avance plus lentement le jour en été et plus vite en hiver.
 - Pour les autres mods, l'heure se lit avec `fr.lapapeterie.temps.Horloge` (`text(level)`, `hour(dayTime)`, `minuteOfDay(dayTime)`) et la date avec `fr.lapapeterie.temps.WorldCalendar` (même API que l'ancien calendrier de Multimédia and More). Ne pas calculer l'heure directement depuis `getDayTime()`.

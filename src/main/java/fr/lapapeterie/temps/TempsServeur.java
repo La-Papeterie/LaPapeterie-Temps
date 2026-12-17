@@ -9,6 +9,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetTimePacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -88,7 +89,12 @@ public final class TempsServeur {
         else if (!c.paused) clock += 24000.0 / (c.dayLengthMinutes * 1200);
         long fwd = Math.round(Horloge.dayTimeOf(clock));
         long nd = fwd < dt && dt - fwd < 200 ? dt : fwd; // pas de petit recul du soleil d'un jour à l'autre
-        if (nd != dt) lv.setDayTime(nd);
+        if (nd != dt) {
+            lv.setDayTime(nd);
+            // Minecraft n'envoie l'heure qu'une fois par seconde : on l'envoie à chaque changement (tick par tick) pour un soleil fluide
+            var pk = new ClientboundSetTimePacket(lv.getGameTime(), nd, false);
+            for (ServerPlayer p : lv.players()) p.connection.send(pk);
+        }
         lastWritten = nd;
         MeteoServeur.tick(s, clock, c.paused ? 0 : 24000.0 / (c.dayLengthMinutes * 1200));
 
